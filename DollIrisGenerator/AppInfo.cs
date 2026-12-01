@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reflection;
 
 namespace DollIrisGenerator
 {
@@ -8,8 +9,10 @@ namespace DollIrisGenerator
     public static class AppInfo
     {
         public const string Name = "Doll Iris Atelier";
-        // Keep in sync with <Version> in DollIrisGenerator.csproj
-        public const string VersionLabel = "v0.23.0";
+        /// <summary>"v0.23.0", from &lt;Version&gt; in DollIrisGenerator.csproj (the part before any "+commit").</summary>
+        public static readonly string VersionLabel = "v" + (typeof(AppInfo).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
+            ?? typeof(AppInfo).Assembly.GetName().Version?.ToString(3) ?? "");
         public const string Author = "わらびもちサキュバス工房";
         public const string Copyright = "© 2026 わらびもちサキュバス工房";
         public const string License = "MIT License";

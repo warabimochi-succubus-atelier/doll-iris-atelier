@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <!-- Shown in the exe's file properties; keep in sync with AppInfo.VersionLabel -->
+    <!-- Shown in the exe's file properties, the header and バージョン情報 (AppInfo.VersionLabel reads it at run time) -->
     <Version>0.23.0</Version>
     <Product>Doll Iris Atelier</Product>
     <Title>Doll Iris Atelier</Title>
