@@ -30,8 +30,8 @@ namespace DollIrisGenerator.Tests
             string desktop = ProjectVersion(RepoFile("DollIrisGenerator", "DollIrisGenerator.csproj"));
             string web = ProjectVersion(RepoFile("DollIrisGenerator.Web", "DollIrisGenerator.Web.csproj"));
             Assert.Equal(desktop, web);
-            string label = AppInfo.VersionLabel; // a const: xUnit2000 would want it as the expected value
-            Assert.Equal("v" + desktop, label);
+            // AppInfo.VersionLabel is read from the built assembly, so this checks the build picked up <Version>
+            Assert.Equal("v" + desktop, AppInfo.VersionLabel);
         }
 
         [Fact]
