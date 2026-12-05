@@ -83,6 +83,7 @@
 | `DollIrisGenerator.Tests` | `net10.0-windows` | xUnit テスト |
 
 - コアは WPF に依存しないため、Windows 以外（ブラウザ版など）からも同じ計算を使える。同じパラメータとシードからは、どこで計算しても同じ輪郭・模様・SVG になる（3. の 2）。
+- **デスクトップ版は 1 つだけ起動する**（`SingleInstanceGuard`。Windows のサインイン単位の名前付き Mutex）。2 つ目を起動すると、何も読み書きせずに終了し、開いているウィンドウを前面に出す（最小化していれば元に戻す）。お気に入り・追加したプリセット・A4 印刷シートは各ウィンドウが一覧全体を書き直すため、2 つ開くと片方の変更がもう片方に上書きされるのを防ぐ。
 - **描画の正本は SVG**（[設計書](docs/design/svg-canonical-rendering.md)）。画面プレビュー（16.4）・PNG・A4 PDF の目は、`SvgExporter` が作る SVG を resvg (`third_party/resvg`、P/Invoke の `ResvgRasterizer`) で画像にしたもの。虹彩を WPF で描く実装はない（`WpfIrisRenderer` は削除した）。WPF で描くのは、用紙・ラベル・目盛り・背景などの虹彩の外側と、色見本だけ。起動時に resvg を 1 回呼び、使えなければ警告を出す（「resvg.dll を読み込めません」。目のプレビューと PNG・PDF の書き出しができない）。
 - コアの座標型 (`DollIrisGenerator.Core.Geometry` の `Point` / `Vector` / `Rect`) は、WPF の同名の型と同じ順序で計算し、ビット単位で同じ結果を返す（`CoreGeometryTests`）。WPF 側との変換は `WpfGeometry` の `ToWpf()` / `ToCore()` で行う。
 - 線幅などの「スタイル単位」の実寸 (`IrisStyle.MmPerStyleUnit`) やハイライトの範囲など、画面と SVG で共有する描画の決まりは `IrisStyle` に置く。

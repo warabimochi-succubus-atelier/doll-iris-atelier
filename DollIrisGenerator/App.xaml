@@ -3,8 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:DollIrisGenerator"
              xmlns:conv="clr-namespace:DollIrisGenerator.Converters"
-             xmlns:controls="clr-namespace:DollIrisGenerator.Controls"
-             StartupUri="MainWindow.xaml">
+             xmlns:controls="clr-namespace:DollIrisGenerator.Controls">
     <Application.Resources>
         <ResourceDictionary>
             <conv:EnumToBooleanConverter x:Key="EnumToBoolConverter"/>
