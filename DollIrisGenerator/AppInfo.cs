@@ -9,7 +9,7 @@ namespace DollIrisGenerator
     public static class AppInfo
     {
         public const string Name = "Doll Iris Atelier";
-        /// <summary>"v0.23.0", from &lt;Version&gt; in DollIrisGenerator.csproj (the part before any "+commit").</summary>
+        /// <summary>"v0.24.0", from &lt;Version&gt; in DollIrisGenerator.csproj (the part before any "+commit").</summary>
         public static readonly string VersionLabel = "v" + (typeof(AppInfo).Assembly
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
             ?? typeof(AppInfo).Assembly.GetName().Version?.ToString(3) ?? "");
