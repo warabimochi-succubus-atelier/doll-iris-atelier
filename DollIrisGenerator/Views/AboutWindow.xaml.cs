@@ -21,6 +21,9 @@ namespace DollIrisGenerator.Views
             }
         }
 
+        private void OnBrowserAppQrClick(object sender, RoutedEventArgs e) =>
+            new BrowserAppQrWindow { Owner = this }.ShowDialog();
+
         private void OnClose(object sender, RoutedEventArgs e) => Close();
     }
 }

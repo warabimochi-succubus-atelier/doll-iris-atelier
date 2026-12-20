@@ -259,6 +259,11 @@
 
                     <Border Style="{StaticResource ToolbarSeparator}"/>
 
+                    <Button Content="📱 スマホで使う" Click="OnBrowserAppQrClick"
+                            Background="#333842" Foreground="{StaticResource TextPrimary}" BorderBrush="{StaticResource BorderDark}"
+                            Padding="10,5" Margin="0,2,4,2" Cursor="Hand"
+                            ToolTip="ブラウザ版 (スマホ・タブレットでデザインする版) のアドレスを QR コードで表示します。カメラで読むと開けます"/>
+
                     <Button Content="ⓘ" Click="OnAboutClick" FontSize="14"
                             Background="#333842" Foreground="{StaticResource TextPrimary}" BorderBrush="{StaticResource BorderDark}"
                             Padding="9,3" Margin="0,2,0,2" Cursor="Hand"

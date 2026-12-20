@@ -106,6 +106,9 @@ namespace DollIrisGenerator
         private void OnAboutClick(object sender, RoutedEventArgs e) =>
             new Views.AboutWindow { Owner = this }.ShowDialog();
 
+        private void OnBrowserAppQrClick(object sender, RoutedEventArgs e) =>
+            new Views.BrowserAppQrWindow { Owner = this }.ShowDialog();
+
         private void OnHelpExecuted(object sender, ExecutedRoutedEventArgs e)
         {
             if (!AppInfo.OpenInBrowser(AppInfo.ManualUrl))
